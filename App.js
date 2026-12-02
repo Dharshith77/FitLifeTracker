@@ -1,20 +1,35 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import AddActivityScreen from './src/screens/AddActivityScreen';
+import ActivityHistoryScreen from './src/screens/ActivityHistoryScreen';
+
+const Tab = createBottomTabNavigator();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer>
+      <Tab.Navigator
+        screenOptions={{
+          headerShown: false,
+          tabBarActiveTintColor: '#1D4ED8',
+          tabBarInactiveTintColor: '#64748B',
+          tabBarIconStyle: { display: 'none' },
+          tabBarLabelStyle: {
+            fontSize: 13,
+            fontWeight: '600',
+            marginBottom: 12,
+          },
+          tabBarStyle: {
+            height: 56,
+            backgroundColor: '#FFFFFF',
+            borderTopColor: '#E2E8F0',
+          },
+        }}
+      >
+        <Tab.Screen name="Add Activity" component={AddActivityScreen} />
+        <Tab.Screen name="Activity History" component={ActivityHistoryScreen} />
+      </Tab.Navigator>
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
